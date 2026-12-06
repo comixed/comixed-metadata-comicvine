@@ -4,7 +4,7 @@
     <groupId>org.comixedproject</groupId>
     <artifactId>comixed-metadata-comicvine</artifactId>
     <packaging>jar</packaging>
-    <version>3.3-SNAPSHOT</version>
+    <version>${revision}</version>
     <name>comixed-metadata-comicvine</name>
     <url>http://www.comixedproject.org</url>
 
@@ -21,6 +21,7 @@
     </issueManagement>
 
     <properties>
+        <revision>3.3-SNAPSHOT</revision>
         <assembly.name>local</assembly.name>
         <maven-git-code-format.version>2.4</maven-git-code-format.version>
         <git-code-format-maven-plugin.version>4.2</git-code-format-maven-plugin.version>
@@ -30,7 +31,7 @@
         <sonar.links.scm>https://github.com/comixed/comixed-metadata-comicvine</sonar.links.scm>
         <sonar.links.issue>https://github.com/comixed/comixed-metadata-comicvine/issues</sonar.links.issue>
         <sonar.sources>${project.basedir}/src/main/java</sonar.sources>
-        <lombok.version>1.18.30</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
         <log4j.version>2.25.3</log4j.version>
     </properties>
 
