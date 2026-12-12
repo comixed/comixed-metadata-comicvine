@@ -17,11 +17,10 @@
         <fileSet>
             <directory>${project.basedir}</directory>
             <includes>
-                <include>CHANGELOG.md</include>
-                <include>CONTRIBUTORS.md</include>
-                <include>INSTALLATION.md</include>
                 <include>LICENSE</include>
                 <include>README.md</include>
+                <include>INSTALLATION.md</include>
+                <include>CONTRIBUTORS.md</include>
                 <include>CHANGELOG.md</include>
             </includes>
         </fileSet>
