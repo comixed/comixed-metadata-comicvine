@@ -23,7 +23,7 @@
     <properties>
         <revision>5.0-SNAPSHOT</revision>
         <assembly.name>local</assembly.name>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <sonar.organization>comixed</sonar.organization>
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <sonar.links.scm>https://github.com/comixed/comixed-metadata-comicvine</sonar.links.scm>
