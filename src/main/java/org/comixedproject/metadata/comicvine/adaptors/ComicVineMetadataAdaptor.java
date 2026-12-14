@@ -42,6 +42,7 @@ import org.comixedproject.model.metadata.MetadataSource;
 public class ComicVineMetadataAdaptor extends AbstractMetadataAdaptor {
   static final String REFERENCE_ID_PATTERN =
       "^https?\\:\\/\\/(www\\.comicvine\\.com|comicvine\\.gamespot\\.com)\\/.*\\/4000-([\\d]+).*";
+
   /** The base URL for ComicVine. */
   public static final String BASE_URL = "https://comicvine.gamespot.com";
 

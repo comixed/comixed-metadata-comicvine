@@ -95,20 +95,19 @@ public class ComicVineGetVolumesAction
       response
           .getVolumes()
           .subList(0, totalRecords)
-          .forEach(
-              volume -> {
-                log.trace("Processing volume record: {} name={}", volume.getId(), volume.getName());
-                final VolumeMetadata entry = new VolumeMetadata();
-                entry.setId(volume.getId());
-                entry.setName(volume.getName());
-                entry.setIssueCount(volume.getIssueCount());
-                if (volume.getPublisher() != null
-                    && StringUtils.hasLength(volume.getPublisher().getName()))
-                  entry.setPublisher(volume.getPublisher().getName());
-                entry.setStartYear(volume.getStartYear());
-                entry.setImageURL(volume.getImage().getOriginalUrl());
-                result.add(entry);
-              });
+          .forEach(volume -> {
+            log.trace("Processing volume record: {} name={}", volume.getId(), volume.getName());
+            final VolumeMetadata entry = new VolumeMetadata();
+            entry.setId(volume.getId());
+            entry.setName(volume.getName());
+            entry.setIssueCount(volume.getIssueCount());
+            if (volume.getPublisher() != null
+                && StringUtils.hasLength(volume.getPublisher().getName()))
+              entry.setPublisher(volume.getPublisher().getName());
+            entry.setStartYear(volume.getStartYear());
+            entry.setImageURL(volume.getImage().getOriginalUrl());
+            result.add(entry);
+          });
 
       done =
           (hitMaxRecordLimit(result))

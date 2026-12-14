@@ -91,21 +91,20 @@ public class ComicVineGetStoriesAction
       response
           .getResults()
           .subList(0, totalRecords)
-          .forEach(
-              storyListEntry -> {
-                log.trace(
-                    "Processing story record: {} name={}",
-                    storyListEntry.getReferenceId(),
-                    storyListEntry.getName());
-                final StoryMetadata entry = new StoryMetadata();
-                entry.setReferenceId(storyListEntry.getReferenceId());
-                if (Objects.nonNull(storyListEntry.getPublisher())) {
-                  entry.setPublisher(storyListEntry.getPublisher().getName());
-                }
-                entry.setName(storyListEntry.getName());
-                entry.setImageUrl(storyListEntry.getImages().get("original_url"));
-                result.add(entry);
-              });
+          .forEach(storyListEntry -> {
+            log.trace(
+                "Processing story record: {} name={}",
+                storyListEntry.getReferenceId(),
+                storyListEntry.getName());
+            final StoryMetadata entry = new StoryMetadata();
+            entry.setReferenceId(storyListEntry.getReferenceId());
+            if (Objects.nonNull(storyListEntry.getPublisher())) {
+              entry.setPublisher(storyListEntry.getPublisher().getName());
+            }
+            entry.setName(storyListEntry.getName());
+            entry.setImageUrl(storyListEntry.getImages().get("original_url"));
+            result.add(entry);
+          });
 
       done =
           (hitMaxRecordLimit(result))
