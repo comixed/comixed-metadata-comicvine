@@ -33,11 +33,31 @@
         <log4j.version>2.26.1</log4j.version>
     </properties>
 
+    <repositories>
+      <repository>
+        <id>central-portal-snapshots</id>
+        <name>Central Portal Snapshots</name>
+        <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+        <releases>
+          <enabled>false</enabled>
+        </releases>
+        <snapshots>
+          <enabled>true</enabled>
+        </snapshots>
+      </repository>
+    </repositories>
+
     <dependencies>
         <dependency>
             <groupId>org.comixedproject</groupId>
             <artifactId>comixed-metadata</artifactId>
-            <version>(3.2, 3.3]</version>
+            <version>[5.0-SNAPSHOT,6.0)</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>2.23</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -170,27 +190,6 @@
                             <goal>report</goal>
                         </goals>
                     </execution>
-                    <!-- jacoco isn't seeing the test output -->
-                    <!-- execution>
-                        <id>check</id>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                        <configuration>
-                            <rules>
-                                <rule>
-                                    <element>BUNDLE</element>
-                                    <limits>
-                                        <limit>
-                                            <counter>INSTRUCTION</counter>
-                                            <value>COVEREDRATIO</value>
-                                            <minimum>0.50</minimum>
-                                        </limit>
-                                    </limits>
-                                </rule>
-                            </rules>
-                        </configuration>
-                    </execution -->
                 </executions>
             </plugin>
             <plugin>
