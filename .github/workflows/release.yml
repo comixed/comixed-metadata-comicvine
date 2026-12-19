@@ -139,7 +139,7 @@ jobs:
         env:
           VERSION: ${{ steps.release-version.outputs.version }}
         run: |
-          mvn -B -DskipTests \
+          ./mvnw -B -DskipTests \
             -Drevision="${VERSION}" \
             -Dassembly.name=release \
             package
@@ -187,7 +187,7 @@ jobs:
         env:
           VERSION: ${{ needs.release.outputs.version }}
         run: |
-          mvn -B versions:set-property \
+          ./mvnw -B versions:set-property \
             -Dproperty=revision \
             -DnewVersion="${VERSION}" \
             -DgenerateBackupPoms=false
