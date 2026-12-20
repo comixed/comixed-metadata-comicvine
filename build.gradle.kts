@@ -59,7 +59,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.mockito:mockito-core:5.25.0")
     testImplementation("com.squareup.okhttp3:mockwebserver:5.5.1")
-    testImplementation("io.netty:netty-handler:4.1.100.Final")
+    testImplementation("io.netty:netty-handler:4.2.22.Final")
 }
 
 spotless {
