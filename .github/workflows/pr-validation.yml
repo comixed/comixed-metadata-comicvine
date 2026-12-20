@@ -58,19 +58,11 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
-          cache: maven
 
-      - name: Cache pnpm store
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.local/share/pnpm/store
-            comixed-webui/node
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
 
-      - name: Run Maven verify
+      - name: Run Gradle verification
         env:
           CI: true
-        run: ./mvnw verify
+        run: ./gradlew --no-daemon check
