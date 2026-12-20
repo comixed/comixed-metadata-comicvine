@@ -62,7 +62,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-          cache: maven
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -139,19 +141,19 @@ jobs:
         env:
           VERSION: ${{ steps.release-version.outputs.version }}
         run: |
-          ./mvnw -B -DskipTests \
-            -Drevision="${VERSION}" \
-            -Dassembly.name=release \
-            package
+          ./gradlew --no-daemon assembleDistribution \
+            -Pversion="${VERSION}" \
+            -PassemblyName=release
 
       - name: Attach ZIP to GitHub release
         if: steps.release-version.outputs.version != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.release-version.outputs.version }}
         run: |
           gh release upload \
-            "v${{ steps.release-version.outputs.version }}" \
-            ./*.zip \
+            "v${VERSION}" \
+            ./*-"${VERSION}"-release.zip \
             --clobber
 
       - name: Upload release artifact
@@ -159,7 +161,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: comixed-release
-          path: '*.zip'
+          path: '*-${{ steps.release-version.outputs.version }}-release.zip'
           if-no-files-found: error
 
   version-bump:
@@ -176,21 +178,11 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.branch }}
 
-      - name: Set up Java
-        uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '25'
-          cache: maven
-
-      - name: Update Maven version
+      - name: Update Gradle version
         env:
           VERSION: ${{ needs.release.outputs.version }}
         run: |
-          ./mvnw -B versions:set-property \
-            -Dproperty=revision \
-            -DnewVersion="${VERSION}" \
-            -DgenerateBackupPoms=false
+          sed -i "s/^version=.*/version=${VERSION}/" gradle.properties
 
       - name: Create version bump pull request
         uses: peter-evans/create-pull-request@v8
@@ -206,9 +198,9 @@ jobs:
             chore(release): update version to
             ${{ needs.release.outputs.version }}
           body: |
-            This pull request updates the Maven project version following
+            This pull request updates the Gradle project version following
             the release of ${{ needs.release.outputs.version }}.
 
             This prepares the release branch for subsequent development.
           add-paths: |
-            pom.xml
+            gradle.properties

@@ -5,30 +5,36 @@ Thank you for contributing to ComiXed! Please follow these guidelines when setti
 ## Prerequisites
 
 * **Java 25** (Eclipse Temurin recommended)
-* **Maven** (use the included `./mvnw` wrapper)
-* **Node.js & pnpm** (automatically managed by `frontend-maven-plugin` during Maven builds, or install `pnpm` locally for standalone Angular development in `comixed-webui/`)
+* **Gradle** (use the included `./gradlew` wrapper)
 
 ## Building Locally
 
-To build the entire multi-module project (backend + Angular frontend):
+To clean, compile, and package the project:
 
 ```bash
-./mvnw clean package
+./gradlew clean build
 ```
 
-To run only frontend development tasks inside `comixed-webui/`:
+To run the unit tests:
 
 ```bash
-cd comixed-webui
-pnpm install
-pnpm test
+./gradlew test
 ```
+
+To build the downloadable distribution ZIP:
+
+```bash
+./gradlew assembleDistribution
+```
+
+The distribution ZIP is created in the project root.
 
 ## Commit & Pull Request Guidelines
 
-ComiXed uses **semantic-release** to automatically calculate version numbers, generate `CHANGELOG.md`, and publish GitHub Releases and Docker images.
+ComiXed uses **semantic-release** to automatically calculate version numbers, generate `CHANGELOG.md`, and publish GitHub Releases.
 
 ### Conventional Commits
+
 All pull requests are **squash-merged** into `main`, using the **Pull Request Title** as the final commit message. Your PR title **must** follow the [Conventional Commits](https://conventionalcommits.org) specification:
 
 ```text
@@ -43,6 +49,7 @@ All pull requests are **squash-merged** into `main`, using the **Pull Request Ti
 | `docs:`, `chore:`, `refactor:`, `test:`, `ci:` | No release triggered | `chore(deps): bump spring boot version` |
 
 ### Branch & Release Model
-* **`main` (Development Prereleases):** Every PR merged to `main` automatically triggers a prerelease build tagged as `vX.Y.Z-dev.N` (e.g., `v4.1.0-dev.1`) and pushes a matching `:4.1.0-dev.1` Docker image.
-* **`release/vX.Y` (Production Releases):** Stable releases are cut from `release/vX.Y` branches (e.g., `release/v4.1`), which publish `v4.1.0`, update `CHANGELOG.md`, and tag the `:latest` Docker image.
-* **Do Not Manually Edit Versions:** Never manually modify `<revision>` in `pom.xml` or `"version"` in `comixed-webui/package.json` inside a pull request—CI updates both automatically during release builds.
+
+* **`main` (Development Prereleases):** Every PR merged to `main` automatically triggers a prerelease build tagged as `vX.Y.Z-dev.N`.
+* **`release/vX.Y` (Production Releases):** Stable releases are cut from `release/vX.Y` branches (e.g., `release/v4.1`), which publish `v4.1.0`, update `CHANGELOG.md`, and tag the release.
+* **Do Not Manually Edit Versions:** Never manually modify `version` in `gradle.properties` inside a pull request—CI updates it automatically during release builds.
