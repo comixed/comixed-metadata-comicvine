@@ -99,7 +99,7 @@ jobs:
           echo "=== Git notes references ==="
           git show-ref | grep 'refs/notes/' || true
 
-      - name: Run semantic-release (diagnostic only)
+      - name: Run semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEBUG: semantic-release:*
