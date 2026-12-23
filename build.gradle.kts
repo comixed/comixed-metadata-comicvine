@@ -52,11 +52,15 @@ dependencies {
     annotationProcessor("org.projectlombok:lombok:${property("lombokVersion")}")
 
     // Runtime dependencies
+    implementation("org.springframework:spring-webflux:7.0.2")
     implementation("org.apache.logging.log4j:log4j-api:${property("log4jVersion")}")
     implementation("org.apache.logging.log4j:log4j-core:${property("log4jVersion")}")
 
     // Test dependencies
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:6.0.2")
+    testImplementation("commons-lang:commons-lang:2.6")
+    testImplementation("commons-io:commons-io:2.22.0")
     testImplementation("org.mockito:mockito-core:5.25.0")
     testImplementation("com.squareup.okhttp3:mockwebserver:5.5.1")
     testImplementation("io.netty:netty-handler:4.2.22.Final")
