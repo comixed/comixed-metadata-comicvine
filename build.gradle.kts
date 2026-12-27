@@ -58,7 +58,7 @@ dependencies {
 
     // Test dependencies
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.junit.jupiter:junit-jupiter-api:6.0.2")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
     testImplementation("commons-lang:commons-lang:2.6")
     testImplementation("commons-io:commons-io:2.22.0")
     testImplementation("org.mockito:mockito-core:5.25.0")
