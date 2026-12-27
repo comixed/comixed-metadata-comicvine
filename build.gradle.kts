@@ -52,7 +52,7 @@ dependencies {
     annotationProcessor("org.projectlombok:lombok:${property("lombokVersion")}")
 
     // Runtime dependencies
-    implementation("org.springframework:spring-webflux:7.0.2")
+    implementation("org.springframework:spring-webflux:7.1.1")
     implementation("org.apache.logging.log4j:log4j-api:${property("log4jVersion")}")
     implementation("org.apache.logging.log4j:log4j-core:${property("log4jVersion")}")
 
